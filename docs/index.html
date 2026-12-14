@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Multi-Ticker Stock Experiment Dashboard</title><style>
+  * { box-sizing: border-box; }
+  body { background:#0f172a; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; margin:0; padding:24px; line-height:1.45; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  a { color:#38bdf8; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  h1 { margin:0 0 6px; font-size:1.65rem; color:#f8fafc; }
+  h2 { margin:28px 0 12px; font-size:1.08rem; color:#93c5fd; border-bottom:1px solid #1e293b; padding-bottom:6px; }
+  .sub { color:#94a3b8; font-size:0.88rem; margin-bottom:16px; }
+  .status-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:20px; }
+  .stat-box { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px 14px; }
+  .stat-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:#94a3b8; }
+  .stat-val { font-size:1.18rem; font-weight:700; color:#f8fafc; margin-top:4px; }
+  .stat-note { font-size:0.78rem; color:#94a3b8; margin-top:3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:16px; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; }
+  .horizon { font-weight:700; font-size:0.9rem; color:#cbd5e1; }
+  .badge { font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px; display:inline-block; }
+  .big-num { font-size:1.9rem; font-weight:700; margin:8px 0 2px; }
+  .range-txt { font-size:0.77rem; color:#94a3b8; margin-bottom:8px; }
+  .prob-row { display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1; margin-bottom:6px; }
+  .prob-bar { height:6px; background:#0f172a; border-radius:999px; overflow:hidden; margin-bottom:10px; }
+  .prob-fill { height:100%; border-radius:999px; }
+  .drivers { font-size:0.78rem; color:#94a3b8; }
+  .table-wrap { overflow-x:auto; border-radius:8px; border:1px solid #334155; }
+  table { width:100%; border-collapse:collapse; background:#1e293b; font-size:0.85rem; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #334155; }
+  th { background:#0b1220; color:#94a3b8; font-weight:600; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  .pill { font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px; }
+  .pill.hit { background:#22c55e22; color:#4ade80; }
+  .pill.miss { background:#ef444422; color:#f87171; }
+  .pill.pend { background:#64748b22; color:#94a3b8; }
+  .chart { width:100%; border-radius:10px; border:1px solid #334155; margin-top:10px; }
+  .muted { color:#94a3b8; font-size:0.88rem; }
+  details { background:#1e293b; border:1px solid #334155; border-radius:8px; padding:12px 16px; margin-top:20px; font-size:0.85rem; }
+  summary { cursor:pointer; font-weight:600; color:#93c5fd; }
+  .glossary { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px 18px; margin-top:12px; color:#cbd5e1; }
+  .glossary b { color:#f8fafc; }
+</style></head>
+<body><div class="wrap">
+  <h1>Multi-Ticker Experimental Forecast Dashboard</h1>
+  <div class="sub">Mode: <b>LIVE</b> &middot; As of Close: <b>2026-12-14</b> &middot; Engine: Ensemble: HGB + RandomForest + Ridge/LogReg &middot; Updated: 2026-12-14 23:15</div>
+
+  <div class="status-strip">
+    <div class="stat-box"><div class="stat-label">Tracked Watchlist</div><div class="stat-val">8 Tickers</div><div class="stat-note">Click any ticker below for full charts</div></div>
+    <div class="stat-box"><div class="stat-label">Overall Live Hit Rate</div><div class="stat-val">Pending</div><div class="stat-note">Auto-graded across all horizons</div></div>
+    <div class="stat-box"><div class="stat-label">80% Band Coverage</div><div class="stat-val">Pending</div><div class="stat-note">Actual moves landing inside 10th–90th band</div></div>
+    <div class="stat-box"><div class="stat-label">Cadence</div><div class="stat-val">1d / 1w / 2w / 1m</div><div class="stat-note">32 logged forecasts per trading day</div></div>
+  </div>
+
+  <div class="stat-box" style="margin-bottom:20px">
+    <div class="stat-label">Plain-English Day &amp; Monthly Outlook</div>
+    <div class="stat-note" style="color:#e2e8f0;font-size:0.86rem;margin-top:6px">
+      <p style="margin:0 0 6px"><b>Day Outlook:</b> Across 8 tracked tickers for the next trading day (1d), average UP probability is 50% (0 bullish, 0 bearish, 8 neutral). Strongest lean: GOOGL (+1.06%, 50% UP); weakest lean: NVDA (-0.46%, 51% UP).</p>
+      <p style="margin:0"><b>Monthly Outlook:</b> Across 8 tracked tickers for the next month (~21d), average UP probability is 51% (3 bullish, 1 bearish, 4 neutral). Strongest lean: SPY (+4.09%, 64% UP); weakest lean: META (-0.94%, 32% UP).</p>
+    </div>
+  </div>
+
+  <h2>Watchlist Forecasts &amp; Live Accuracy (Click a Ticker for Full Detail)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ticker</th><th>Rank</th><th>1-Day (1d)</th><th>1-Week (1w)</th><th>1-Month (1m)</th><th>Past Accuracy</th></tr></thead>
+      <tbody><tr><td><a href='AMZN.html'><b>AMZN</b></a><br/><span class='muted'>$253.28</span></td><td><b>4/10</b></td><td><b>+0.08%</b> <span class='muted'>(-2.5..+2.4%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>52% UP</span></td><td><b>+0.42%</b> <span class='muted'>(-4.8..+4.8%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>51% UP</span></td><td><b>+1.68%</b> <span class='muted'>(-6.5..+9.2%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>58% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='MSFT.html'><b>MSFT</b></a><br/><span class='muted'>$428.19</span></td><td><b>2/10</b></td><td><b>-0.18%</b> <span class='muted'>(-2.8..+2.5%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>49% UP</span></td><td><b>+0.66%</b> <span class='muted'>(-5.3..+5.6%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>56% UP</span></td><td><b>+0.13%</b> <span class='muted'>(-9.1..+7.5%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>53% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='GOOGL.html'><b>GOOGL</b></a><br/><span class='muted'>$266.59</span></td><td><b>3/10</b></td><td><b>+1.06%</b> <span class='muted'>(-2.0..+4.1%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>50% UP</span></td><td><b>+2.57%</b> <span class='muted'>(-5.0..+10.1%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>63% UP</span></td><td><b>+1.55%</b> <span class='muted'>(-8.5..+11.9%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>64% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='NVDA.html'><b>NVDA</b></a><br/><span class='muted'>$123.62</span></td><td><b>2/10</b></td><td><b>-0.46%</b> <span class='muted'>(-4.1..+4.5%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>51% UP</span></td><td><b>-0.26%</b> <span class='muted'>(-8.4..+10.6%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>48% UP</span></td><td><b>+2.61%</b> <span class='muted'>(-14.4..+28.9%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>34% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='AAPL.html'><b>AAPL</b></a><br/><span class='muted'>$332.67</span></td><td><b>4/10</b></td><td><b>+0.13%</b> <span class='muted'>(-1.8..+1.9%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>53% UP</span></td><td><b>+0.33%</b> <span class='muted'>(-3.4..+5.2%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>56% UP</span></td><td><b>+0.19%</b> <span class='muted'>(-5.0..+9.1%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>48% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='META.html'><b>META</b></a><br/><span class='muted'>$659.14</span></td><td><b>7/10</b></td><td><b>+0.11%</b> <span class='muted'>(-2.4..+3.1%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>52% UP</span></td><td><b>+0.43%</b> <span class='muted'>(-4.0..+6.7%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>60% UP</span></td><td><b>-0.94%</b> <span class='muted'>(-8.6..+24.7%)</span><br/><span class='badge' style='background:#ef444422;color:#ef4444;border:1px solid #ef444466'>BEARISH</span> <span class='muted'>32% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='SPY.html'><b>SPY</b></a><br/><span class='muted'>$697.43</span></td><td><b>3/10</b></td><td><b>+0.25%</b> <span class='muted'>(-1.4..+2.2%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>47% UP</span></td><td><b>+0.82%</b> <span class='muted'>(-2.8..+2.8%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>68% UP</span></td><td><b>+4.09%</b> <span class='muted'>(-3.7..+9.1%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>64% UP</span></td><td><span class='muted'>Pending</span></td></tr><tr><td><a href='QQQ.html'><b>QQQ</b></a><br/><span class='muted'>$631.80</span></td><td><b>3/10</b></td><td><b>-0.06%</b> <span class='muted'>(-1.9..+2.0%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>45% UP</span></td><td><b>+0.25%</b> <span class='muted'>(-4.4..+4.8%)</span><br/><span class='badge' style='background:#22c55e22;color:#22c55e;border:1px solid #22c55e66'>BULLISH</span> <span class='muted'>60% UP</span></td><td><b>+2.67%</b> <span class='muted'>(-5.6..+10.3%)</span><br/><span class='badge' style='background:#eab30822;color:#eab308;border:1px solid #eab30866'>NEUTRAL</span> <span class='muted'>51% UP</span></td><td><span class='muted'>Pending</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Cross-Ticker Live Forward-Test Scorecard</h2>
+  <p class='muted'>No past predictions have elapsed yet. As weekdays pass, every ticker's forecasts grade automatically here.</p>
+
+  <details>
+    <summary>How to Read This Dashboard (Metric Glossary)</summary>
+    <div class="glossary">
+      <div><b>Signal (BULLISH / BEARISH / NEUTRAL):</b> Fires BULLISH only when ensemble UP probability &ge;56% and expected return &gt;0 (or BEARISH at &le;44% and &lt;0).</div>
+      <div><b>80% Band Coverage:</b> Share of realized returns that landed inside the model's predicted 10th–90th percentile range. Well-calibrated bands hover near 80%.</div>
+      <div><b>Composite Signal Rank (1–10):</b> Daily decile averaging rolling 1-year percentile ranks of momentum, relative strength vs S&amp;P 500, volume surge, and VIX calmness.</div>
+      <div><b>Why Track Multiple Tickers?</b> Logging 8 tickers &times; 4 horizons generates 32 graded live data points per trading day, revealing real out-of-sample accuracy much faster than a single stock.</div>
+    </div>
+  </details>
+</div></body></html>
