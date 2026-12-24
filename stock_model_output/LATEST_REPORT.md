@@ -1,25 +1,25 @@
 # Multi-Ticker Stock Experiment — Latest Update
 
-**As of Close:** `2026-12-21` | **Tracked Tickers:** `AMZN, MSFT, GOOGL, NVDA, AAPL, META, SPY, QQQ`
+**As of Close:** `2026-12-22` | **Tracked Tickers:** `AMZN, MSFT, GOOGL, NVDA, AAPL, META, SPY, QQQ`
 
 ## Plain-English Outlook
-- **Day:** Across 8 tracked tickers for the next trading day (1d), average UP probability is 55% (4 bullish, 0 bearish, 4 neutral). Strongest lean: NVDA (+0.35%, 58% UP); weakest lean: META (-0.62%, 53% UP).
-- **Monthly:** Across 8 tracked tickers for the next month (~21d), average UP probability is 45% (1 bullish, 4 bearish, 3 neutral). Strongest lean: NVDA (+4.57%, 48% UP); weakest lean: AMZN (-2.05%, 39% UP).
+- **Day:** Across 8 tracked tickers for the next trading day (1d), average UP probability is 48% (1 bullish, 1 bearish, 6 neutral). Strongest lean: NVDA (+0.09%, 50% UP); weakest lean: META (-0.60%, 48% UP).
+- **Monthly:** Across 8 tracked tickers for the next month (~21d), average UP probability is 46% (2 bullish, 4 bearish, 2 neutral). Strongest lean: NVDA (+9.50%, 60% UP); weakest lean: AMZN (-3.45%, 36% UP).
 
 ## Watchlist Summary
 | Ticker | Close | Rank | 1D Forecast | 1W Forecast | 1M Forecast | Live Accuracy |
 | :--- | ---: | :---: | :---: | :---: | :---: | :---: |
-| **AMZN** | $269.62 | 7/10 | -0.15% (NEUTRAL) | -0.41% (BEARISH) | -2.05% (BEARISH) | 20.0% (1/5) |
-| **MSFT** | $458.76 | 4/10 | +0.11% (BULLISH) | -0.33% (NEUTRAL) | -0.47% (BEARISH) | 100.0% (5/5) |
-| **GOOGL** | $290.16 | 8/10 | +0.04% (NEUTRAL) | -0.57% (NEUTRAL) | -0.51% (BEARISH) | 80.0% (4/5) |
-| **NVDA** | $141.44 | 4/10 | +0.35% (BULLISH) | +1.20% (BULLISH) | +4.57% (NEUTRAL) | 60.0% (3/5) |
-| **AAPL** | $342.01 | 4/10 | +0.17% (BULLISH) | -0.09% (NEUTRAL) | +1.29% (NEUTRAL) | 60.0% (3/5) |
-| **META** | $722.49 | 8/10 | -0.62% (NEUTRAL) | +0.30% (BULLISH) | -1.25% (BEARISH) | 80.0% (4/5) |
-| **SPY** | $731.48 | 6/10 | +0.06% (BULLISH) | -0.38% (NEUTRAL) | +2.37% (BULLISH) | 100.0% (5/5) |
-| **QQQ** | $677.99 | 7/10 | -0.01% (NEUTRAL) | -0.10% (BEARISH) | +1.07% (NEUTRAL) | 60.0% (3/5) |
+| **AMZN** | $272.83 | 7/10 | -0.15% (NEUTRAL) | -0.64% (BEARISH) | -3.45% (BEARISH) | 28.6% (2/7) |
+| **MSFT** | $458.91 | 3/10 | +0.03% (BULLISH) | -0.15% (NEUTRAL) | -1.02% (BEARISH) | 100.0% (7/7) |
+| **GOOGL** | $289.92 | 6/10 | -0.23% (BEARISH) | -1.27% (BEARISH) | -1.41% (BEARISH) | 85.7% (6/7) |
+| **NVDA** | $134.93 | 6/10 | +0.09% (NEUTRAL) | +2.56% (BULLISH) | +9.50% (BULLISH) | 42.9% (3/7) |
+| **AAPL** | $341.54 | 4/10 | +0.06% (NEUTRAL) | -0.37% (BEARISH) | +1.24% (NEUTRAL) | 57.1% (4/7) |
+| **META** | $732.04 | 7/10 | -0.60% (NEUTRAL) | +1.27% (BULLISH) | -1.45% (BEARISH) | 85.7% (6/7) |
+| **SPY** | $728.70 | 6/10 | +0.05% (NEUTRAL) | +0.02% (NEUTRAL) | +1.67% (BULLISH) | 85.7% (6/7) |
+| **QQQ** | $669.19 | 7/10 | -0.17% (NEUTRAL) | -0.11% (BEARISH) | +1.32% (NEUTRAL) | 71.4% (5/7) |
 
 ## Cross-Ticker Live Scorecard (Past Accuracy)
 | Horizon | Total Graded | Live Hit Rate | 80% Band Coverage | Avg Error (MAE) |
 | :--- | ---: | ---: | ---: | ---: |
-| **1D** | 32 | 65.6% (21/32) | 90.6% | 1.45% |
-| **1W** | 8 | 87.5% (7/8) | 25.0% | 7.03% |
+| **1D** | 40 | 62.5% (25/40) | 90.0% | 1.42% |
+| **1W** | 16 | 87.5% (14/16) | 18.8% | 7.35% |
